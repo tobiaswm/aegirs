@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">   <!-- niet in Google -->
+
+  <title>Hlésey</title>
+  <link rel="icon" type="image/png" href="photos/honeybee.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Verstopt alles zonder code -->
+  <style>body { visibility: hidden; }</style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="/" class="nav-logo">
+      <img src="photos/asene_wit.png" alt="Logo De Ægirs van Åsene">
+      De Ægirs van Åsene
+    </a>
+    <div class="nav-links">
+      <a href="/" id="hlesey-leave">Verlaat Hlésey</a>
+    </div>
+  </nav>
+
+  <section class="section">
+    <h2>Hlésey</h2>
+    <!-- Geheime content vind je hier na versleuteling -->
+    <div id="hlesey-content"></div>
+  </section>
+
+  <footer class="footer">
+    <p>Het College der Åsene, 2026</p>
+  </footer>
+
+  <img src="photos/honeybee.png" id="bee" alt="">
+  <script src="honingbij.js"></script>
+  <script src="hlesey-data.js"></script>
+  <script>
+    (async () => {
+      let code = null;
+      try { code = sessionStorage.getItem("hleseyCode"); } catch (e) {}
+      try {
+        if (!code) throw new Error("no code");
+        document.getElementById("hlesey-content").innerHTML = await decryptHlesey(code);
+        document.body.style.visibility = "visible";
+      } catch (e) {
+        window.location.replace("/");     // verkeerde code? terug naar homepage
+      }
+    })();
+
+    // "Verlaat Hlésey" - vergeet code 
+    document.getElementById("hlesey-leave").addEventListener("click", () => {
+      try { sessionStorage.removeItem("hleseyCode"); } catch (e) {}
+    });
+  </script>
+
+</body>
+</html>
