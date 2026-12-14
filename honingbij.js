@@ -56,3 +56,17 @@ function animate() {
 }
 
 animate();
+
+// URL zooi
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();                       // don't add #... to the URL
+    target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+if (window.location.hash) {
+  history.replaceState(null, "", window.location.pathname);
+}
