@@ -504,6 +504,14 @@ img { max-width: 100%; display: block; }
   section { scroll-margin-top: 100px; }
 }
 
+/* kaarten zijn links naar de pagina van die mede */
+a.card { text-decoration: none; color: inherit; }
+a.card:focus-visible { outline: none; transform: translateY(-6px); filter: brightness(1.15); }
+
+/* pagina per mede (map mede): footer blijft onderaan, ook als er weinig tekst staat */
+.mead-page { display: flex; flex-direction: column; min-height: 100vh; }
+.mead-page .section { flex: 1; width: 100%; }
+
 /* footer */
 .footer {
   text-align: center;

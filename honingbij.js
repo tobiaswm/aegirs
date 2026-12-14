@@ -68,5 +68,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 
 if (window.location.hash) {
+  // eerst zelf naar de section springen, want zonder # doet de browser dat niet meer
+  const section = document.getElementById(window.location.hash.slice(1));
+  if (section) section.scrollIntoView({ behavior: "instant" });
   history.replaceState(null, "", window.location.pathname);
 }
