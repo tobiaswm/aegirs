@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">   <!-- niet in Google -->
 
-  <title>Hlésey</title>
+  <title>Hlésey · De Ægirs van Åsene</title>
   <link rel="icon" type="image/png" href="photos/honeybee.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- Verstopt alles zonder code -->
+  <!-- Hide everything until the content has been unlocked -->
   <style>body { visibility: hidden; }</style>
 </head>
 
@@ -32,7 +32,7 @@
 
   <section class="section">
     <h2>Hlésey</h2>
-    <!-- Geheime content vind je hier na versleuteling -->
+    <!-- The secret content appears here after unlocking. Do NOT write secrets here. -->
     <div id="hlesey-content"></div>
   </section>
 
@@ -42,25 +42,7 @@
 
   <img src="photos/honeybee.png" id="bee" alt="">
   <script src="honingbij.js"></script>
-  <script src="hlesey-data.js"></script>
-  <script>
-    (async () => {
-      let code = null;
-      try { code = sessionStorage.getItem("hleseyCode"); } catch (e) {}
-      try {
-        if (!code) throw new Error("no code");
-        document.getElementById("hlesey-content").innerHTML = await decryptHlesey(code);
-        document.body.style.visibility = "visible";
-      } catch (e) {
-        window.location.replace("/");     // verkeerde code? terug naar homepage
-      }
-    })();
-
-    // "Verlaat Hlésey" - vergeet code 
-    document.getElementById("hlesey-leave").addEventListener("click", () => {
-      try { sessionStorage.removeItem("hleseyCode"); } catch (e) {}
-    });
-  </script>
+  <script src="hlesey.js"></script>
 
 </body>
 </html>
