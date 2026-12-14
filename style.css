@@ -2,9 +2,9 @@
   --bg:          #fbf7ef;   /* creme achtig */
   --bg-alt:      #f3ead8;   /* achtergrond hero */
   --text:        #2b2118;   /* hoofdtekst */
-  --text-soft:   #6e5d4c;   /* niet meer hoofdtekst*/
+  --text-soft:   #553f2a;   /* niet meer hoofdtekst*/
   --accent:      #c8861e;   /* honing achtig kleur */
-  --accent-dark: #9a6413;
+  --accent-dark: #7a4508;
   --card:        #ffffff;
   --border:      #e8dcc4;
 
@@ -25,8 +25,7 @@ section, header {
 }
 
 body {
-  background-color: var(--bg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23c8861e' fill-opacity='0.09' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
+  background: #f9edd1 url("photos/raat.svg?v=4");   /* binnenkant van de korf */
   color: var(--text);
   font-family: var(--font-body);
   font-size: 17px;
@@ -55,11 +54,34 @@ img { max-width: 100%; display: block; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
+  height: 72px;
+  padding: 0 2rem;
+  transition: height 0.25s, margin-bottom 0.25s, background-color 0.25s;
   background-color: #2b2118;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23e0a33a' fill-opacity='0.18' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23e0a33a' fill-opacity='0.09' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
   background-size: 26px 45px;     /* dense honeycomb */
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  background-position: left bottom;   /* zodat de rand eronder aansluit */
+}
+
+/* rand van de korf: losse cellen die onder de nav en boven de footer uitsteken */
+.nav::after,
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 62px;
+  background: url("photos/korfrand.svg?v=3") repeat-x left top;
+  pointer-events: none;
+}
+.nav::after {
+  top: calc(100% - 1px);
+  transition: height 0.25s;
+}
+.footer::before {
+  bottom: calc(100% - 1px);    /* 1px overlap, anders zie je soms een dun lijntje */
+  transform: scaleY(-1);
+  background-position-x: -208px;      /* veelvoud van 26px, anders sluit het patroon niet aan */
 }
 
 .nav-links {
@@ -125,6 +147,31 @@ img { max-width: 100%; display: block; }
 
 
 
+
+/* kleinere nav zodra je scrollt (honingbij.js zet de class nav-small erop)
+   hoogte + margin blijft altijd 72px, zodat de pagina niet verspringt */
+.nav-logo, .nav-logo img, .nav-links a { transition: all 0.25s; }
+.nav-small {
+  height: 48px;
+  margin-bottom: 24px;
+  background: rgba(249, 237, 209, 0.9);      /* licht, zelfde kleur als de achtergrond */
+  backdrop-filter: blur(6px);
+}
+.nav-small .nav-logo,
+.nav-small .nav-links a { color: var(--text); }
+.nav-small .nav-logo img { filter: brightness(0); }      /* wit logo wordt zwart */
+.nav-small .nav-links a:hover { color: var(--accent-dark); }
+.nav-small .nav-links .nav-cta:hover,
+.nav-small .nav-links .nav-cta:focus-visible { color: #fbf7ef; background: #7a4508; }
+.nav-small::after { height: 0; }      /* honingraatrand alleen helemaal bovenaan */
+.nav-small .nav-logo { font-size: 1.2rem; }
+.nav-small .nav-logo img { height: 30px; }
+.nav-small .nav-links a { font-size: 1.1rem; }
+.nav-small .nav-links .nav-cta { padding: 0.35rem 1.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav, .nav::after, .nav-logo, .nav-logo img, .nav-links a { transition: none; }
+}
 
 /* intro pop-up op main site (index) */
 .intro { display: none; }
@@ -216,6 +263,8 @@ img { max-width: 100%; display: block; }
   margin: 0 auto;
   padding: 5rem 1.5rem;
 }
+
+.section:last-of-type { padding-bottom: 9rem; }   /* ruimte voor de rand van de footer */
 
 /* groot getinte section */
 .section-alt {
@@ -497,7 +546,10 @@ img { max-width: 100%; display: block; }
 @media (max-width: 760px) {
   .team-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
   .team-member img { width: min(150px, 100%); }
-  .nav { flex-direction: column; gap: 0.5rem; padding: 0.7rem 1rem; }
+  .nav { flex-direction: column; justify-content: center; gap: 0.5rem; height: 103px; padding: 0 1rem; }
+  .nav-logo { height: 41px; }
+  .nav-small { height: 48px; margin-bottom: 55px; gap: 0; }      /* samen weer 103px */
+  .nav-small .nav-logo { height: 0; opacity: 0; visibility: hidden; overflow: hidden; }   /* alleen de links blijven over */
   .nav-links { gap: 1.1rem; }
   .nav-links a { font-size: 1.1rem; }
   .nav-links .nav-cta { padding: 0.35rem 1.2rem; }
@@ -514,10 +566,11 @@ a.card:focus-visible { outline: none; transform: translateY(-6px); filter: brigh
 
 /* footer */
 .footer {
+  position: relative;
   text-align: center;
   padding: 2.5rem 1rem;
   background-color: #2b2118;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23e0a33a' fill-opacity='0.18' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23e0a33a' fill-opacity='0.09' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
   color: rgba(251, 247, 239, 0.75);
   font-size: 0.9rem;
   background-size: 26px 45px;

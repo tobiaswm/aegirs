@@ -73,3 +73,11 @@ if (window.location.hash) {
   if (section) section.scrollIntoView({ behavior: "instant" });
   history.replaceState(null, "", window.location.pathname);
 }
+
+// navigatie bar wordt kleiner als je naar beneden scrollt
+const navBar = document.querySelector(".nav");
+function updateNav() {
+  navBar.classList.toggle("nav-small", window.scrollY > 40);
+}
+window.addEventListener("scroll", updateNav, { passive: true });
+updateNav();
