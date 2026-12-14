@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,9 +12,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- intro bij het eerste bezoek en bij verversen, niet als je terugkomt van een andere pagina
+       (staat hier zodat de site niet eerst even flitst) -->
+  <script>
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      const refreshed = nav && nav.type === "reload";
+      if (refreshed || !sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-open");
+    } catch (e) {}
+  </script>
 </head>
 
-<body>
+<body id="top">
+
+  <!-- intro pop-up -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-quote" tabindex="-1">
+    <div class="intro-hex">
+      <img src="photos/asene.png" alt="">
+      <p class="eyebrow">Eeuwenlang heeft Ægir de goden voorzien van mede</p>
+      <blockquote class="intro-quote" id="intro-quote">
+        Traditiegetrouw planten wij deze kennis voort.
+      </blockquote>
+      <button type="button" class="button" id="intro-enter">Treed binnen</button>
+    </div>
+  </div>
 
   <!-- navigatie bar -->
   <nav class="nav">
@@ -25,17 +47,9 @@
     <div class="nav-links">
       <a href="#meads">Onze Mede</a>
       <a href="#team-grid">De Ægir</a>
-      <a href="#login" id="nav-login">Ægir login</a>
+      <a href="#hlesey" id="nav-login">Ægir login</a>
     </div>
   </nav>
-
-  <!-- hero -->
-  <header class="hero" id="top">
-    <p class="eyebrow">Mede mogelijk gemaakt door Åsene</p>     
-    <p class="hero-text">
-      Eeuwenlang heeft Ægir samen met Rán de goden voorzien van mede, traditiegetrouw planten wij deze kennis voort. Fifan!
-    </p>
-  </header>
 
   <!-- Mede -->
     <section class="section" id="meads">
@@ -96,7 +110,7 @@
       </article>
 
       <article class="card">
-        <img src="photos/peer_appel_limoen_citroen.png" alt="appelpeer">
+        <img src="photos/peer_appel_limoen_citroen.png" alt="Limoen, citroen, appel en peer">
         <div class="card-body">
           <div class="card-header">
             <h3>Limoen, Citroen, Appel, Peer</h3>
@@ -112,7 +126,7 @@
       </article>
 
       <article class="card">
-        <img src="photos/perzik_vanille.png" alt="appelpeer">
+        <img src="photos/perzik_vanille.png" alt="Perzik en vanille">
         <div class="card-body">
           <div class="card-header">
             <h3>Perzik, Vanille</h3>
@@ -182,7 +196,7 @@
 
 
   <!-- Over ons -->
-   <section class="section" id="meads">
+  <section class="section" id="team-grid">
     <div class="section-head">
       <h2>De Ægirs</h2>
       <p class="section-intro">Honingwijn mede mogelijk gemaakt door:</p>
@@ -218,13 +232,20 @@
         </figcaption>
       </figure>
     </div>
+  </section>  <!-- einde over ons -->
 
   <!-- Hlésey -->
+   <section class="section" id="team-grid">
+    
   <section class="section login-section" id="hlesey">
-    <h2 id="hlesey-title">Hlésey Betreden</h2>
+    <div class="section-head">
+      <h2>Hlésey Betreden</h2>
+      <p class="section-intro">Uitsluitend entree voor de Ægirs</p>
+      <div class="divider"><span></span><span></span><span></span></div>
+    </div>
     <p class="section-intro" id="hlesey-intro">Vul de code in</p>
     <form id="hlesey-form" class="login-form" onsubmit="return false">
-      <input type="password" id="hlesey-code" placeholder="Code" autocomplete="off">
+      <input type="password" id="hlesey-code" placeholder="Code" aria-label="Code" autocomplete="off">
       <button type="submit" class="button">Betreed Hlésey</button>
     </form>
     <p id="hlesey-error" class="login-error" hidden>Trek een bak</p>
@@ -238,6 +259,7 @@
 
   <!-- bij -->
   <img src="photos/honeybee.png" id="bee" alt="">
+  <script src="intro.js"></script>
   <script src="honingbij.js"></script>
   <script src="hlesey.js"></script>
 </body>

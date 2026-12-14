@@ -32,7 +32,7 @@ if (hleseyForm) {
     try {
       await decryptHlesey(hleseyInput.value);          
       try { sessionStorage.setItem("hleseyCode", hleseyInput.value); } catch (err) {}
-      window.location.href = "/hlesey";
+      window.location.href = "hlesey.html";
     } catch (err) {
       console.log("Hlésey:", err);                     
       hleseyError.hidden = false;
