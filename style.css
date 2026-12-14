@@ -1,1 +1,239 @@
+:root {
+  --bg:          #fbf7ef;   /* creme achtig */
+  --bg-alt:      #f3ead8;   /* achtergrond hero */
+  --text:        #2b2118;   /* hoofdtekst */
+  --text-soft:   #6e5d4c;   /* niet meer hoofdtekst*/
+  --accent:      #c8861e;   /* honing achtig kleur */
+  --accent-dark: #9a6413;
+  --card:        #ffffff;
+  --border:      #e8dcc4;
 
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+
+  --radius: 14px;           /* hoek rondigheid */
+  --max-width: 1100px;      /* hoe wijd de content wordt */
+}
+
+/* basics */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(2.8rem, 7vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 0.4rem; }
+h3 { font-size: 1.6rem; }
+
+a { color: var(--accent-dark); }
+
+img { max-width: 100%; display: block; }
+
+/* navigatie bar aan de bovenkant */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(251, 247, 239, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links a {
+  margin-left: 1.5rem;
+  color: var(--text-soft);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* hero op main site (index) */
+.hero {
+  text-align: center;
+  padding: 7rem 1.5rem 6rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(200, 134, 30, 0.18), transparent 60%),
+    var(--bg);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero-text {
+  max-width: 560px;
+  margin: 1.5rem auto 2.2rem;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.button:hover { background: var(--accent-dark); }
+
+/* verschillende sections */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+/* groot getinte section */
+.section-alt {
+  max-width: none;
+  background: var(--bg-alt);
+}
+.section-alt > * {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-intro {
+  color: var(--text-soft);
+  margin-bottom: 2.5rem;
+}
+
+/* de verschillende mede sections (cards) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.08);
+}
+
+/* de foto's binnen de kaarten zelf */
+.card img,
+.card .photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-body { padding: 1.5rem; }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--accent-dark);
+  font-weight: 500;
+  margin: 0.3rem 0 0.8rem;
+}
+
+.card-body > p:not(.meta) { color: var(--text-soft); font-size: 0.95rem; }
+
+/* de tags van de smaakprofielen onder de medes */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+.tags li {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  border-radius: 999px;
+}
+
+
+/* 'over ons' gedeelte */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  align-items: center;
+}
+.about p { color: var(--text-soft); margin-top: 1rem; }
+
+.about-photo,
+.about img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* footer */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+/* voor op de telefoon ipv computer */
+@media (max-width: 700px) {
+  .nav { padding: 0.9rem 1.2rem; }
+  .nav-links a { margin-left: 1rem; font-size: 0.85rem; }
+  .about { grid-template-columns: 1fr; }
+  .hero { padding: 5rem 1.2rem 4rem; }
+}
