@@ -1,6 +1,9 @@
 //  Hlésey 
 // Paste hieronder de versleutelde tekst uit hlesey.html (tussen de aanhalingstekens)
-const HLESEY_DATA = "BRGG2ZuU+9JBZHXPQqWagrmtNAR9O9bA3j8KDwubq/sutb5m3V+rvxA1+PHKUPjYClSXb+Wi8LJshV0DrJGxjFm9QjccW/d2wSTEkedw7/ffwx+LTLfmIvjTuQw9E/mck9vjDuykNJJmns42crxRB3OwSv253t+yKYBRi2oX1j2MMdlrb+BKdYbjHXCtJguJGdJHLc6xNQ00QnJwr69f3J2qtmBE6aoN0NCeaJlQ2zMfPG3FeBUZ148oxKu+qACka85imf0OYCIOec+z1jLTs//pkOOwqwDQHPVXVETmx8u4x+oc119bfw4to32KemIAON1IYaggdQkUGFSRAKh8L9L7jmPFYk1a2ZzaVJey64kthf3az8yUU7MTKvMkhDpR+mOLpQ==";
+// #region Versleutelde data
+const HLESEY_DATA = "H5uvF2jDG4v/2ho1bZhbLWAgR7ubf70uElh8TgPbQ4JS8dsM/ihr6DyWJMvfKsajrnGFNDbj9N0+IIZhNwEK0Qddfz1F9xOl8BMl67y0ywmeqXNTpnXVeyy/kMofmunK7FgGTCLFvpX3YCa3JAYPOwMnsbYvWwbeDjrEJdwAcKiJCKjKgXn9bNQKXEiZZ6dKkJ3k4N2iMo1gmFNjmOOX7hs3NuA8pXyWhasJ5RwHbsljGQwDHLNzKOTUawFqR1LN4+nWlEBFI6pSGGqQ85P1MtkxJwZRcojHMEDlfHSaKIeMbBuUNI5apWnoMsm6sXMwSB5VACxSThJoKyGJfqLm7H3i386cWlzgk9324ULbR44u/fCLoBbVc3hdiJMExnL5EnKM5UonbfbpoYddQfN/kPtR/C38/w3Kw8eUd1C4xuv+2p8bitp7vmpexTyVQfuMPJ8XuiiZnAQnKLaAyjzmFp7Hc3Tec1hU2JfsvSOLGJ11q2YDjuKj1KLHximm+ejVaPQz0muypIC7xA18+g85Xe0b25xnfRJ8+2ZNR84=";
+// #endregion
+
 //  Ontsleutelen  
 async function decryptHlesey(code) {
   const bytes = Uint8Array.from(atob(HLESEY_DATA.trim()), (ch) => ch.charCodeAt(0));
