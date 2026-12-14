@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <link rel="icon" type="image/png" href="photos/honeybee.png">
   <title>De Ægirs van Åsene</title>
 
   <!-- font -->
@@ -13,15 +13,18 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- navigatie bar -->
   <nav class="nav">
-    <a href="#top" class="nav-logo">De Ægirs van Åsene</a>  
+        <a href="#top" class="nav-logo">
+      <img src="photos/asene.png" alt="Logo De Ægirs van Åsene">
+      De Ægirs van Åsene
+    </a>
     <div class="nav-links">
       <a href="#meads">Onze Mede</a>
-      <a href="#facts">De Ægir</a>
-      <a href="#about">Data</a>
+      <a href="#team-grid">De Ægir</a>
     </div>
   </nav>
 
@@ -37,16 +40,33 @@
   <!-- Mede -->
   <section class="section" id="meads">
     <h2>Mede</h2>
-    <p class="section-intro">De smaken door de jaarlagen heen</p>  <!-- EDIT -->
+    <p class="section-intro">De smaken door de jaarlagen heen</p>
 
     <div class="card-grid">
 
       <article class="card">
-        <img src="vlierbesmede.jpg" alt="vlierbes">
+        <img src="photos/ananas_vanille.png" alt="Ananas">
+        <div class="card-body">
+          <div class="card-header">
+            <h3>Ananas en Vanille</h3>
+            <span class="badge">2026</span>
+          </div>
+          <p class="meta">??% ABV</p>
+          <p>blablabla</p>
+          <ul class="tags">
+            <li>Zoet</li>
+            <li>Exotisch</li>
+            <li>Kruidig</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="photos/vlierbes_anijs.png" alt="vlierbes">
         <div class="card-body">
           <div class="card-header">
             <h3>Vlierbes en Anijsster</h3>
-            <span class="badge">2026</span>
+            <span class="badge">2025</span>
           </div>
           <p class="meta">14% ABV</p>
           <p>blablabla</p>
@@ -59,11 +79,11 @@
       </article>
       
       <article class="card">
-        <img src="gembermede.jpg" alt="gember">
+        <img src="photos/ginger.png" alt="gember">
         <div class="card-body">
           <div class="card-header">
             <h3>Gember</h3>
-            <span class="badge">2026</span>
+            <span class="badge">2025</span>
           </div>
           <p class="meta">10% ABV</p>
           <p>blablabla</p>
@@ -74,36 +94,121 @@
           </ul>
         </div>
       </article>
+
+      <article class="card">
+        <img src="photos/peer_appel_limoen_citroen.png" alt="appelpeer">
+        <div class="card-body">
+          <div class="card-header">
+            <h3>Limoen, Citroen, Appel, Peer</h3>
+            <span class="badge">2025</span>
+          </div>
+          <p class="meta">14% ABV</p>
+          <p>blablabla</p>
+          <ul class="tags">
+            <li>Zuur</li>
+            <li>Citrus</li>
+            <li>Vers</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="photos/perzik_vanille.png" alt="appelpeer">
+        <div class="card-body">
+          <div class="card-header">
+            <h3>Perzik, Vanille</h3>
+            <span class="badge">2024</span>
+          </div>
+          <p class="meta">14% ABV</p>
+          <p>blablabla</p>
+          <ul class="tags">
+            <li>Fruitig</li>
+            <li>Zoet</li>
+            <li>Kruidig</li>
+          </ul>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <img src="photos/mango.png" alt="mango">
+        <div class="card-body">
+          <div class="card-header">
+            <h3>Mango</h3>
+            <span class="badge">2023</span>
+          </div>
+          <p class="meta">14% ABV</p>
+          <p>blablabla</p>
+          <ul class="tags">
+            <li>Fruitig</li>
+            <li>Zoet</li>
+            <li>Tropisch</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="photos/madamejeanette_aardbei.png" alt="aardbei">
+        <div class="card-body">
+          <div class="card-header">
+            <h3>Aardbei, Madame Jeanette</h3>
+            <span class="badge">2023</span>
+          </div>
+          <p class="meta">14% ABV</p>
+          <p>blablabla</p>
+          <ul class="tags">
+            <li>Fruitig</li>
+            <li>Scherp</li>
+            <li>Hartig</li>
+          </ul>
+        </div>
+      </article>
       
       <!-- blijf copy pasten voor meer mede, ben te lui om t af te maken -->
 
+    </div>  <!-- einde card-grid -->
+  </section>  <!-- einde mede -->
 
-<section class="section" id="about">
-  <h2>Over ons</h2>
-  <div class="team-grid">
-    <figure class="team-member">
-      <img src="foto1.jpg" alt="bramverweij">
-      <figcaption>Jord Ægir Hodur B - Bram Verweij</figcaption>
-    </figure>
-    <figure class="team-member">
-      <img src="foto2.jpg" alt="tobiaswertheim">
-      <figcaption>Ægir T - Tobias Wertheim</figcaption>
-    </figure>
-    <figure class="team-member">
-      <img src="foto3.jpg" alt="floordewaard">
-      <figcaption>Ægir Forseti - Floor de Waard</figcaption>
-    </figure>
-    <figure class="team-member">
-      <img src="foto4.jpg" alt="finnscott">
-      <figcaption>Ægir F - Finn Scott</figcaption>
-    </figure>
-  </div>
-</section>
+  <!-- Over ons -->
+    <div class="team-grid">
+      <figure class="team-member">
+        <img src="photos/bramverweij.jpg" alt="Bram Verweij">
+        <figcaption>
+          <span class="team-title">Jord Ægir Hodur B</span>
+          <span class="team-name">Bram Verweij</span>
+        </figcaption>
+      </figure>
+      <figure class="team-member">
+        <img src="photos/tobiaswertheim.jpg" alt="Tobias Wertheim">
+        <figcaption>
+          <span class="team-title">Ægir T</span>
+          <span class="team-name">Tobias Wertheim</span>
+        </figcaption>
+      </figure>
+      <figure class="team-member">
+        <img src="photos/floordewaard.jpeg" alt="Floor de Waard">
+        <figcaption>
+          <span class="team-title">Ægir Forseti</span>
+          <span class="team-name">Floor de Waard</span>
+        </figcaption>
+      </figure>
+      <figure class="team-member">
+        <img src="photos/finnscott.jpg" alt="Finn Scott">
+        <figcaption>
+          <span class="team-title">Ægir F</span>
+          <span class="team-name">Finn Scott</span>
+        </figcaption>
+      </figure>
+    </div>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- footer -->
   <footer class="footer">
-    <p>Het College der Åsene, 2026</p>                    <!-- EDIT -->
+    <p>Het College der Åsene, 2026</p>
   </footer>
+
+  <!-- bij -->
+  <img src="photos/honeybee.png" id="bee" alt="">
+  <script src="honingbij.js"></script>
 
 </body>
 </html>

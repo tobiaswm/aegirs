@@ -21,7 +21,8 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23c8861e' fill-opacity='0.09' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
   color: var(--text);
   font-family: var(--font-body);
   font-size: 17px;
@@ -62,6 +63,14 @@ img { max-width: 100%; display: block; }
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-logo img {
+  height: 40px;      /* logo size: change to resize */
+  width: auto;
 }
 
 .nav-links a {
@@ -77,10 +86,16 @@ img { max-width: 100%; display: block; }
 .hero {
   text-align: center;
   padding: 7rem 1.5rem 6rem;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(200, 134, 30, 0.18), transparent 60%),
-    var(--bg);
+  background-color: #2b2118;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 134, 30, 0.35), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23e0a33a' fill-opacity='0.18' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
+  color: #fbf7ef;
 }
+
+.hero h1 { color: #fbf7ef; }
+.hero .eyebrow { color: #e0a33a; }
+.hero .hero-text { color: rgba(251, 247, 239, 0.75); }
 
 .eyebrow {
   text-transform: uppercase;
@@ -120,7 +135,7 @@ img { max-width: 100%; display: block; }
 /* groot getinte section */
 .section-alt {
   max-width: none;
-  background: var(--bg-alt);
+    background: rgba(243, 234, 216, 0.6);
 }
 .section-alt > * {
   max-width: var(--max-width);
@@ -206,34 +221,83 @@ img { max-width: 100%; display: block; }
 
 
 /* 'over ons' gedeelte */
-.about {
+/* =========================================================
+   TEAM
+   ========================================================= */
+.team-grid {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 3rem;
-  align-items: center;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 820px;          /* keeps the row compact and centered */
+  margin: 2.5rem auto 0;
 }
-.about p { color: var(--text-soft); margin-top: 1rem; }
 
-.about-photo,
-.about img {
-  width: 100%;
+.team-member {
+  text-align: center;
+}
+
+.team-member img {
+  width: 150px;              /* photo size: change to resize */
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: var(--radius);
+  object-position: top;      /* keeps heads in frame */
+  border-radius: 50%;        /* circle; use var(--radius) for rounded squares */
+  margin: 0 auto;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 3px var(--accent);   /* honey-colored ring */
+  transition: transform 0.25s;
+}
+
+.team-member:hover img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.team-member figcaption {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.team-title {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--accent-dark);
+  line-height: 1.2;
+}
+
+.team-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
 }
 
 /* footer */
 .footer {
   text-align: center;
   padding: 2.5rem 1rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-soft);
+  background-color: #2b2118;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90'%3E%3Cpath fill='%23e0a33a' fill-opacity='0.18' fill-rule='evenodd' d='M0 0H52V90H0ZM0 -27L23.4 -13.5L23.4 13.5L0 27L-23.4 13.5L-23.4 -13.5ZM52 -27L75.4 -13.5L75.4 13.5L52 27L28.6 13.5L28.6 -13.5ZM26 18L49.4 31.5L49.4 58.5L26 72L2.6 58.5L2.6 31.5ZM0 63L23.4 76.5L23.4 103.5L0 117L-23.4 103.5L-23.4 76.5ZM52 63L75.4 76.5L75.4 103.5L52 117L28.6 103.5L28.6 76.5Z'/%3E%3C/svg%3E");
+  color: rgba(251, 247, 239, 0.75);
   font-size: 0.9rem;
 }
-/* voor op de telefoon ipv computer */
-@media (max-width: 700px) {
-  .nav { padding: 0.9rem 1.2rem; }
-  .nav-links a { margin-left: 1rem; font-size: 0.85rem; }
-  .about { grid-template-columns: 1fr; }
-  .hero { padding: 5rem 1.2rem 4rem; }
+
+/* honingbij cursor */
+#bee {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;              /* grootte van de bij */
+  pointer-events: none;     /* laat je door de bij heen clicken */
+  z-index: 100;
+  will-change: transform;
+}
+
+/* dit verwijdert t voor op de telefoon, is beetje onhandig */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #bee { display: none; }
 }
