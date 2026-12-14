@@ -62,14 +62,50 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
 .nav-links a {
-  margin-left: 1.5rem;
-  color: rgba(251, 247, 239, 0.8);
+  position: relative;
+  padding: 0.3rem 0;
+  color: #fbf7ef;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
 }
 .nav-links a:hover { color: #e0a33a; }
+
+/* honinglijn die vanuit het midden groeit */
+.nav-links a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #e0a33a;
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after { transform: scaleX(1); }
+
+/* uitgerekte honingraat als knop */
+.nav-links .nav-cta {
+  padding: 0.5rem 1.6rem;
+  color: #2b2118;
+  background: linear-gradient(160deg, #eaa23c, #c8861e);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+}
+.nav-links .nav-cta:hover,
+.nav-links .nav-cta:focus-visible { color: #2b2118; background: #fbe7bf; }
 
 .nav-logo {
   font-family: var(--font-heading);
@@ -133,6 +169,8 @@ img { max-width: 100%; display: block; }
   clip-path: var(--hex);
   background: var(--bg);
 }
+.intro-hex p,
+.intro-quote { text-wrap: balance; }   /* regels ongeveer even lang */
 .intro-hex img { height: 84px; width: auto; margin-bottom: 1.2rem; }
 
 .intro-quote {
@@ -143,8 +181,6 @@ img { max-width: 100%; display: block; }
   margin-bottom: 1.8rem;
 }
 
-.intro .button { border: none; cursor: pointer; font: inherit; font-weight: 600; }
-.intro .button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
 @keyframes intro-in {
   from { opacity: 0; transform: scale(0.92); }
@@ -461,10 +497,10 @@ img { max-width: 100%; display: block; }
 @media (max-width: 760px) {
   .team-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
   .team-member img { width: min(150px, 100%); }
-}
-@media (max-width: 630px) {
   .nav { flex-direction: column; gap: 0.5rem; padding: 0.7rem 1rem; }
-  .nav-links a { margin: 0 0.6rem; }
+  .nav-links { gap: 1.1rem; }
+  .nav-links a { font-size: 1.1rem; }
+  .nav-links .nav-cta { padding: 0.35rem 1.2rem; }
   section { scroll-margin-top: 100px; }
 }
 
@@ -506,27 +542,51 @@ img { max-width: 100%; display: block; }
   flex-wrap: wrap;
 }
 
+/* de span is de rand, want clip-path knipt een gewone border af */
+.code-hex,
 .login-form input {
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+}
+.code-hex {
+  display: inline-block;
+  padding: 2px;
+  background: #d9b878;
+  transition: background 0.2s;
+}
+.code-hex:focus-within { background: var(--accent-dark); }
+
+.login-form input {
+  display: block;
   font: inherit;
-  padding: 0.8rem 1.2rem;
-  border: 2px solid var(--border);
-  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: 0;
   background: var(--card);
   min-width: 220px;
   text-align: center;
   letter-spacing: 0.15em;
 }
-.login-form input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
+.login-form input:focus { outline: none; }
 
+/* zelfde honingraat als de knop in de nav */
+.intro .button,
 .login-form .button {
   border: none;
+  border-radius: 0;
   cursor: pointer;
-  font: inherit;
-  font-weight: 600;
+  padding: 0.8rem 2.2rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #2b2118;
+  background: linear-gradient(160deg, #eaa23c, #c8861e);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
 }
+.intro .button:hover,
+.intro .button:focus-visible,
+.login-form .button:hover,
+.login-form .button:focus-visible { color: #fbf7ef; background: #7a4508; }
 
 .login-error {
   margin-top: 1rem;
