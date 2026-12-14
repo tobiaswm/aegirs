@@ -74,6 +74,11 @@ if (window.location.hash) {
   history.replaceState(null, "", window.location.pathname);
 }
 
+// aegirs.nl/index.html wordt gewoon aegirs.nl
+if (window.location.protocol !== "file:" && window.location.pathname.endsWith("/index.html")) {
+  history.replaceState(null, "", window.location.pathname.slice(0, -"index.html".length));
+}
+
 // navigatie bar wordt kleiner als je naar beneden scrollt
 const navBar = document.querySelector(".nav");
 function updateNav() {
