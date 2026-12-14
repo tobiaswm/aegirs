@@ -230,7 +230,6 @@ img { max-width: 100%; display: block; }
 
 .section-head .section-intro {
   font-family: var(--font-heading);
-  font-style: italic;
   font-size: 1.4rem;
   color: var(--accent-dark);
   margin: 0 0 1.2rem;
@@ -479,6 +478,8 @@ img { max-width: 100%; display: block; }
   font-size: 0.9rem;
   background-size: 26px 45px;
 }
+.footer a { color: #e0a33a; }
+.footer a:hover { color: #fbf7ef; }
 
 /* honingbij cursor */
 #bee {
@@ -498,7 +499,6 @@ img { max-width: 100%; display: block; }
 
 /* Hlésey */
 .login-section { text-align: center; }
-
 .login-form {
   display: flex;
   justify-content: center;
