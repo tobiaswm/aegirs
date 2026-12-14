@@ -25,6 +25,7 @@
     <div class="nav-links">
       <a href="#meads">Onze Mede</a>
       <a href="#team-grid">De Ægir</a>
+      <a href="#login" id="nav-login">Ægir login</a>
     </div>
   </nav>
 
@@ -201,6 +202,28 @@
       </figure>
     </div>
 
+  <!-- Ægir login gedeelte -->
+  <section class="section login-section" id="login">
+    <h2>Hlésey Betreden</h2>
+    <p class="section-intro">Vul de code in</p>
+    <form id="login-form" class="login-form">
+      <input type="password" id="login-code" placeholder="Code" autocomplete="off">
+      <button type="submit" class="button">Betreed Hlésey</button>
+    </form>
+    <p id="login-error" class="login-error" hidden>Trek een bak</p>
+  </section>
+
+  <!-- Hlesey -->
+  <section class="section login-section" id="hlesey">
+    <h2>Hlesey</h2>
+    <p>vul hier al onze geheimen in, dit kunnen alleen wij zien</p>
+    <form id="hlesey-form" class="login-form">
+      <input type="password" id="hlesey-code" placeholder="Code" autocomplete="off">
+    </form>
+    <div id="hlesey-content" hidden></div>
+  </section>
+
+
   <!-- footer -->
   <footer class="footer">
     <p>Het College der Åsene, 2026</p>
@@ -209,6 +232,6 @@
   <!-- bij -->
   <img src="photos/honeybee.png" id="bee" alt="">
   <script src="honingbij.js"></script>
-
+  <script src="hlesey.js"></script>
 </body>
 </html>

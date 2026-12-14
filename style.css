@@ -302,3 +302,60 @@ img { max-width: 100%; display: block; }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   #bee { display: none; }
 }
+
+/* Hlésey */
+.login-section { text-align: center; }
+
+.login-form {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.login-form input {
+  font: inherit;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  min-width: 220px;
+  text-align: center;
+  letter-spacing: 0.15em;
+}
+.login-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.login-form .button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.login-error {
+  margin-top: 1rem;
+  color: #a33a1e;
+  font-weight: 500;
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+.button-ghost:hover { background: var(--accent); color: #fff; }
+
+/* animatie wanneer verkeerde code ingevuld is */
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
