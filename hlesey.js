@@ -1,6 +1,6 @@
 //  Hlésey 
 // Paste hieronder de versleutelde tekst uit hlesey.html (tussen de aanhalingstekens)
-const HLESEY_DATA = "BRGG2ZuU+9JBZHXPQqWagrmtNAR9O9bA3j8KDwubq/sutb5m3V+rvxA1+PHKUPjYClSXb+Wi8LJshV0DrJGxjFm9QjccW/d2wSTEkedw7/ffwx+LTLfmIvjTuQw9E/mck9vjDuykNJJmns42crxRB3OwSv253t+yKYBRi2oX1j2MMdlrb+BKdYbjHXCtJguJGdJHLc6xNQ00QnJwr69f3J2qtmBE6aoN0NCeaJlQ2zMfPG3FeBUZ148oxKu+qACka85imf0OYCIOec+z1jLTs//pkOOwqwDQHPVXVETmx8u4x+oc119bfw4to32KemIAON1IYaggdQkUGFSRAKh8L9L7jmPFYk1a2ZzaVJey64kthf3az8yUU7MTKvMkhDpR+mOLpQ==//u4MUtp6NZckV6DjKCoXmhh8zp9xh7eEMzq";
+const HLESEY_DATA = "BRGG2ZuU+9JBZHXPQqWagrmtNAR9O9bA3j8KDwubq/sutb5m3V+rvxA1+PHKUPjYClSXb+Wi8LJshV0DrJGxjFm9QjccW/d2wSTEkedw7/ffwx+LTLfmIvjTuQw9E/mck9vjDuykNJJmns42crxRB3OwSv253t+yKYBRi2oX1j2MMdlrb+BKdYbjHXCtJguJGdJHLc6xNQ00QnJwr69f3J2qtmBE6aoN0NCeaJlQ2zMfPG3FeBUZ148oxKu+qACka85imf0OYCIOec+z1jLTs//pkOOwqwDQHPVXVETmx8u4x+oc119bfw4to32KemIAON1IYaggdQkUGFSRAKh8L9L7jmPFYk1a2ZzaVJey64kthf3az8yUU7MTKvMkhDpR+mOLpQ==";
 //  Ontsleutelen  
 async function decryptHlesey(code) {
   const bytes = Uint8Array.from(atob(HLESEY_DATA.trim()), (ch) => ch.charCodeAt(0));
