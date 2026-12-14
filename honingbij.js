@@ -79,6 +79,16 @@ if (window.location.protocol !== "file:" && window.location.pathname.endsWith("/
   history.replaceState(null, "", window.location.pathname.slice(0, -"index.html".length));
 }
 
+// op aegirs.nl geen .html in de links en de adresbalk (GitHub Pages snapt dat, een lokale server meestal niet)
+if (window.location.hostname === "aegirs.nl") {
+  document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+    if (link.hostname === window.location.hostname) link.href = link.href.slice(0, -".html".length);
+  });
+  if (window.location.pathname.endsWith(".html")) {
+    history.replaceState(null, "", window.location.pathname.slice(0, -".html".length));
+  }
+}
+
 // navigatie bar wordt kleiner als je naar beneden scrollt
 const navBar = document.querySelector(".nav");
 function updateNav() {
