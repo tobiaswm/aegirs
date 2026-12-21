@@ -52,7 +52,68 @@ function animate() {
   bee.style.transform =
     `translate(${x - half}px, ${y - half + bob}px) rotate(${angle + waddle}deg)`;
 
+  drawTrail(x, y + bob, angle);
+
   requestAnimationFrame(animate);
+}
+
+// vliegspoor: een dun stippellijntje achter de bij dat langzaam vervaagt
+const TRAIL_TIME = 900;      // hoe lang (ms) het spoor blijft staan
+const TRAIL_WIDTH = 2;       // dikte van de lijn
+const TRAIL_COLOR = "122, 69, 8";   // bruin, als r, g, b
+
+const trailCanvas = document.createElement("canvas");
+trailCanvas.style.cssText = "position: fixed; inset: 0; pointer-events: none; z-index: 99;";
+const trail = trailCanvas.getContext("2d");
+const trailPoints = [];
+let trailOn = false;
+
+function sizeTrail() {
+  const ratio = window.devicePixelRatio || 1;
+  trailCanvas.width = window.innerWidth * ratio;
+  trailCanvas.height = window.innerHeight * ratio;
+  trail.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+// alleen als de bij zichtbaar is (dus niet op telefoons of met 'minder beweging')
+if (getComputedStyle(bee).display !== "none") {
+  trailOn = true;
+  document.body.appendChild(trailCanvas);
+  sizeTrail();
+  window.addEventListener("resize", sizeTrail);
+}
+
+function drawTrail(beeX, beeY, beeAngle) {
+  if (!trailOn) return;
+  const now = performance.now();
+
+  // het spoor begint bij het achterlijf, niet in het midden van de bij
+  const heading = (beeAngle - 90) * Math.PI / 180;
+  const tailX = beeX - Math.cos(heading) * 14;
+  const tailY = beeY - Math.sin(heading) * 14;
+  const last = trailPoints[trailPoints.length - 1];
+  if (!last || Math.hypot(tailX - last.x, tailY - last.y) > 2) {
+    trailPoints.push({ x: tailX, y: tailY, t: now });
+  }
+  while (trailPoints.length && now - trailPoints[0].t > TRAIL_TIME) trailPoints.shift();
+
+  trail.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  trail.lineWidth = TRAIL_WIDTH;
+  trail.lineCap = "round";
+  trail.setLineDash([4, 6]);
+  let travelled = 0;
+  for (let i = 1; i < trailPoints.length; i++) {
+    const a = trailPoints[i - 1];
+    const b = trailPoints[i];
+    const fade = 1 - (now - b.t) / TRAIL_TIME;          // nieuw = donker, oud = weg
+    trail.strokeStyle = `rgba(${TRAIL_COLOR}, ${0.55 * fade})`;
+    trail.lineDashOffset = -travelled;                  // stippels lopen door over de stukjes
+    trail.beginPath();
+    trail.moveTo(a.x, a.y);
+    trail.lineTo(b.x, b.y);
+    trail.stroke();
+    travelled += Math.hypot(b.x - a.x, b.y - a.y);
+  }
 }
 
 animate();
