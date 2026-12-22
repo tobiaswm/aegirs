@@ -372,11 +372,19 @@ img { max-width: 100%; display: block; }
 .card {
   --hex: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
   --photo-h: 100px;
-  --split: calc(2rem + var(--photo-h) + 0.4rem); 
+  --split: calc(2rem + var(--photo-h) + 0.4rem);
+  /* kleuren (per smaak te overschrijven, zie onderaan honingraat) */
+  --rim-a: #b8741a;  --rim-b: #7a4508;      /* rand */
+  --top: #eec787;                           /* achter de foto */
+  --line-a: #7a4508; --line-b: #aa6618;     /* scheidingslijn */
+  --body-a: #eaa23c; --body-b: #d98a24;     /* achter de tekst */
+  --ink: #3b2408;    --ink-soft: #5a3108;   /* tekst */
+  --tag-line: #7a4508; --tag-ink: #5a3a12; --tag-bg: rgba(255, 255, 255, 0.35);
+  --badge-line: #aa6618; --badge-bg: #fbe7bf; --badge-ink: #7a4508;
   position: relative;
   isolation: isolate;
   clip-path: var(--hex);
-  background: linear-gradient(160deg, #b8741a, #7a4508);
+  background: linear-gradient(160deg, var(--rim-a), var(--rim-b));
   border: none;
   border-radius: 0;
   overflow: visible;
@@ -419,10 +427,51 @@ img { max-width: 100%; display: block; }
   background:
     linear-gradient(to bottom,
       transparent 0, transparent calc(var(--split) - 8px),
-      #7a4508 calc(var(--split) - 8px), #aa6618 calc(var(--split) - 5px), 
-      #eaa23c calc(var(--split) - 5px), #d98a24 100%),
-    #eec787;
+      var(--line-a) calc(var(--split) - 8px), var(--line-b) calc(var(--split) - 5px),
+      var(--body-a) calc(var(--split) - 5px), var(--body-b) 100%),
+    var(--top);
   z-index: -1;
+}
+
+/* eigen kleuren per smaak (Ægir creaties) */
+.card--mango {
+  --rim-a: #d9a514;  --rim-b: #8a6406;
+  --top: #fbe9a6;
+  --line-a: #8a6406; --line-b: #c4920c;
+  --body-a: #f7cd45; --body-b: #e8b220;
+  --tag-line: #8a6406; --badge-line: #c4920c; --badge-bg: #fff4c7; --badge-ink: #7a5604;
+}
+.card--gember {
+  --rim-a: #8a5a2b;  --rim-b: #4a2c12;
+  --top: #e6cfae;
+  --line-a: #4a2c12; --line-b: #7a4e26;
+  --body-a: #c4935f; --body-b: #a77744;
+  --ink: #2a1608;    --ink-soft: #3d2210;
+  --tag-line: #4a2c12; --tag-ink: #2a1608; --tag-bg: rgba(255, 255, 255, 0.25);
+  --badge-line: #7a4e26; --badge-bg: #f3e4cf; --badge-ink: #4a2c12;
+}
+.card--vlierbes {
+  --rim-a: #7a1f45;  --rim-b: #3a0a24;
+  --top: #ecc8d6;
+  --line-a: #3a0a24; --line-b: #6a1a3c;
+  --body-a: #8c2a52; --body-b: #66193c;
+  --ink: #fff0f5;    --ink-soft: #f2d3df;
+  --tag-line: #f2d3df; --tag-ink: #fff0f5; --tag-bg: rgba(255, 255, 255, 0.12);
+  --badge-line: #6a1a3c; --badge-bg: #f8e3ec; --badge-ink: #5a1030;
+}
+.card--elder {
+  --rim-a: #5c4cb8;  --rim-b: #2a2070;
+  --top: #dcd6f7;
+  --line-a: #2a2070; --line-b: #483c9c;
+  --body-a: #6e60c9; --body-b: #4e42a8;
+  --ink: #f5f3ff;    --ink-soft: #ddd8fb;
+  --tag-line: #ddd8fb; --tag-ink: #f5f3ff; --tag-bg: rgba(255, 255, 255, 0.12);
+  --badge-line: #483c9c; --badge-bg: #ebe8fd; --badge-ink: #2a2070;
+}
+
+/* Ægir creaties: minder kaarten, dus op brede schermen één rechte, gecentreerde rij */
+@media (min-width: 1101px) {
+  #creaties .card:nth-child(n) { translate: 0 0; }
 }
 
 .card:hover {
@@ -448,9 +497,9 @@ img { max-width: 100%; display: block; }
   gap: 0.2rem;
 }
 
-.card h3 { color: #3b2408; font-size: 1.05rem; line-height: 1.1; }
+.card h3 { color: var(--ink); font-size: 1.05rem; line-height: 1.1; }
 
-.meta { color: #5a3108; font-size: 0.75rem; margin: 0.1rem 0 0.1rem; }
+.meta { color: var(--ink-soft, #5a3108); font-size: 0.75rem; margin: 0.1rem 0 0.1rem; }
 
 /* jaartal */
 .badge {
@@ -460,13 +509,13 @@ img { max-width: 100%; display: block; }
   top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
-  border: 2px solid #aa6618;
-  background: #fbe7bf;
-  color: #7a4508;
+  border: 2px solid var(--badge-line, #aa6618);
+  background: var(--badge-bg, #fbe7bf);
+  color: var(--badge-ink, #7a4508);
   border-radius: 1px;
 }
 
-.card-body > p:not(.meta) { color: #4a2c0a; font-size: 0.8rem; line-height: 1.35; }
+.card-body > p:not(.meta) { color: var(--ink); font-size: 0.8rem; line-height: 1.35; }
 
 .tags {
   list-style: none;
@@ -480,10 +529,10 @@ img { max-width: 100%; display: block; }
 
 .tags li {
   display: inline-block;
-  border: 1px solid #7a4508;
+  border: 1px solid var(--tag-line, #7a4508);
   border-radius: 999px;
-  color: #5a3a12;
-  background: rgba(255, 255, 255, 0.35);
+  color: var(--tag-ink, #5a3a12);
+  background: var(--tag-bg, rgba(255, 255, 255, 0.35));
   font-size: 0.68rem;
   line-height: 1.5;
   padding: 0.1rem 0.5rem;
@@ -556,6 +605,13 @@ img { max-width: 100%; display: block; }
   section { scroll-margin-top: 100px; }
 }
 
+/* smalle telefoons: 4 links passen alleen als ze iets kleiner zijn */
+@media (max-width: 480px) {
+  .nav-links { gap: 0.6rem; }
+  .nav .nav-links a, .nav-small .nav-links a { font-size: 0.9rem; }
+  .nav .nav-links .nav-cta, .nav-small .nav-links .nav-cta { padding: 0.3rem 0.8rem; }
+}
+
 /* kaarten zijn links naar de pagina van die mede */
 a.card { text-decoration: none; color: inherit; }
 a.card:focus-visible { outline: none; transform: translateY(-6px); filter: brightness(1.15); }
@@ -573,7 +629,8 @@ a.card:focus-visible { outline: none; transform: translateY(-6px); filter: brigh
   margin: 0 auto;
 }
 .mead-bottle {
-  width: 150px;
+  height: 560px;      /* vaste hoogte: alle flessen even groot, ook als de foto's anders bijgesneden zijn */
+  width: auto;
   flex-shrink: 0;
 }
 .mead-text {
@@ -585,6 +642,22 @@ a.card:focus-visible { outline: none; transform: translateY(-6px); filter: brigh
   padding-top: 1rem;
 }
 .mead-text p { margin-bottom: 1.2rem; }
+
+/* handtekening onder de tekst */
+.mead-signature {
+  text-align: right;
+  margin: 0.5rem 0 0;
+}
+.mead-signature span {
+  display: inline-block;
+  font-family: 'Mrs Saint Delafield', cursive;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent-dark);
+  transform: rotate(-4deg);
+  padding: 0 0.5rem 0.2rem;
+  border-bottom: 1px solid currentColor;
+}
 
 /* grote honingkleurige beginletter */
 .mead-text p:first-child::first-letter {
@@ -599,7 +672,7 @@ a.card:focus-visible { outline: none; transform: translateY(-6px); filter: brigh
 /* telefoon: fles boven de tekst */
 @media (max-width: 700px) {
   .mead-info { flex-direction: column; gap: 2rem; }
-  .mead-bottle { width: 110px; align-self: center; }
+  .mead-bottle { height: 410px; align-self: center; }
   .mead-text { font-size: 1.2rem; padding-top: 0; }
 }
 
